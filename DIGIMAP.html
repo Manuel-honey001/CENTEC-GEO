@@ -6,7 +6,7 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2">
     <link rel="icon" type="image/png" sizes="512x512" href="./favicon.png?v=2">
     <title>DIGIMAP | Parcours intégré en cartographie et SIG</title>
-    <meta name="description" content="Découvrez DIGIMAP, le programme intégré du CENTEC GEO en cartographie numérique et SIG : trois phases complémentaires, une seule formation et un tarif unique de 150 000 FCFA.">
+    <meta name="description" content="Découvrez DIGIMAP, le programme intégré du CENTEC GEO en cartographie numérique et SIG : trois phases complémentaires, une seule formation et un tarif unique de 200 000 FCFA.">
     <meta name="theme-color" content="#0b1d35">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -1370,6 +1370,8 @@
             .why-box { padding: 20px; }
         }
     </style>
+    <link rel="stylesheet" href="site-menu.css">
+    <script src="site-menu.js" defer></script>
 </head>
 <body>
 
@@ -1381,20 +1383,22 @@
             <span>Centre National d'Étude en Territoire et Cartographie CI</span>
         </div>
     </a>
-    <nav class="desktop-nav" aria-label="Menu principal">
+    <nav class="desktop-nav site-primary-nav" aria-label="Menu principal">
         <a href="#accueil">Accueil</a>
+        <a href="centre.html">Qui sommes-nous ?</a>
         <a href="#cohorte-2">Cohorte 2</a>
         <a href="#modules">Parcours</a>
         <a href="#objectifs">Compétences</a>
         <a href="#contact">Contact</a>
     </nav>
-    <button class="menu-btn" onclick="toggleMenu()" aria-label="Ouvrir le menu" aria-controls="navOverlay" aria-expanded="false"><i class="fas fa-bars"></i></button>
+    <button class="menu-btn site-menu-toggle" aria-label="Ouvrir le menu" aria-controls="navOverlay" aria-expanded="false"><i class="fas fa-bars"></i></button>
 </header>
 
-<nav class="nav-overlay" id="navOverlay" aria-label="Menu principal">
+<nav class="nav-overlay site-nav-overlay" id="navOverlay" aria-label="Menu principal">
     <button class="close-menu" onclick="toggleMenu()" aria-label="Fermer le menu">
         <i class="fas fa-times"></i>
     </button>
+    <a href="centre.html">Qui sommes-nous ?</a>
     <a href="#cohorte-2" onclick="toggleMenu()">DIGIMAP Cohorte 2</a>
     <a href="#modules" onclick="toggleMenu()">Le parcours intégré</a>
     <a href="#objectifs" onclick="toggleMenu()">Compétences visées</a>
@@ -1414,10 +1418,10 @@
             <p class="hero-intro" data-aos="fade-up" data-aos-delay="200">Transformez les données géographiques en cartes, analyses et projets utiles. DIGIMAP vous accompagne dans une formation pratique qui réunit les compétences essentielles des SIG, du premier traitement au livrable professionnel.</p>
             <div class="hero-price" data-aos="fade-up" data-aos-delay="300">
                 <i class="fas fa-tag" aria-hidden="true"></i>
-                Le programme complet <strong>150 000 FCFA</strong>
+                Le programme complet <strong>200 000 FCFA</strong>
             </div>
             <div class="hero-actions" data-aos="fade-up" data-aos-delay="400">
-                <a href="#cohorte-2" class="btn-primary">Voir la cohorte en cours</a>
+                <a href="https://forms.gle/6qdyZPavSLq2ienc6" class="btn-primary" target="_blank" rel="noopener noreferrer">S’inscrire maintenant</a>
                 <a href="#modules" class="btn-secondary">Explorer les 3 phases</a>
             </div>
             <a href="Images/DIGIMAP PROGRAME.jpg" class="program-poster-link" target="_blank" rel="noopener">
@@ -1457,8 +1461,8 @@
                     <span>QGIS</span><span>ArcGIS</span><span>Google Earth Pro</span><span>PostGIS</span><span>Python</span><span>Leaflet</span>
                 </div>
             </div>
-            <a class="cohort-cta" href="mailto:centrecartographie@gmail.com?subject=Informations%20sur%20DIGIMAP%20-%202e%20cohorte&body=Bonjour%2C%20je%20souhaite%20obtenir%20des%20informations%20sur%20la%202e%20cohorte%20DIGIMAP%20en%20cours%2C%20notamment%20sur%20les%20modalit%C3%A9s%20pour%20la%20rejoindre.%20Merci.">
-                Demander si je peux encore rejoindre la cohorte <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            <a class="cohort-cta" href="https://forms.gle/6qdyZPavSLq2ienc6" target="_blank" rel="noopener noreferrer">
+                S’inscrire maintenant <i class="fas fa-arrow-right" aria-hidden="true"></i>
             </a>
             <div class="cohort-contact-links" aria-label="Contacter CENTEC GEO">
                 <a href="tel:+2250713177415"><i class="fas fa-phone" aria-hidden="true"></i> Appeler le CENTEC GEO</a>
@@ -1510,8 +1514,8 @@
                     <h3>Un tarif unique pour les trois phases</h3>
                     <p>Accédez à l’ensemble du parcours DIGIMAP, de la découverte des SIG au projet géomatique.</p>
                 </div>
-                <div class="program-price">150 000 <span>FCFA</span></div>
-                <a href="mailto:centrecartographie@gmail.com?subject=Inscription%20au%20programme%20complet%20DIGIMAP&body=Bonjour%2C%20je%20souhaite%20m%E2%80%99inscrire%20au%20programme%20complet%20DIGIMAP%20au%20tarif%20unique%20de%20150%20000%20FCFA.%20Merci%20de%20me%20communiquer%20les%20prochaines%20%C3%A9tapes." class="btn-primary">Demander mon inscription <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                <div class="program-price">200 000 <span>FCFA</span></div>
+                <a href="https://forms.gle/6qdyZPavSLq2ienc6" class="btn-primary" target="_blank" rel="noopener noreferrer">S’inscrire maintenant <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
             </div>
         </div>
 
@@ -1640,7 +1644,7 @@
                 </div>
             </div>
             <p class="footer-description">L’expertise géospatiale de référence en Côte d'Ivoire. Formations et solutions en cartographie, SIG et télédétection.</p>
-            <a href="mailto:centrecartographie@gmail.com?subject=Inscription%20au%20programme%20DIGIMAP" class="btn-primary">Parler de mon inscription</a>
+            <a href="https://forms.gle/6qdyZPavSLq2ienc6" class="btn-primary" target="_blank" rel="noopener noreferrer">S’inscrire maintenant</a>
         </div>
         <div>
             <h3>Contact</h3>
