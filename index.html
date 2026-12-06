@@ -64,10 +64,11 @@
         }
         .logo-text h2 {
             margin: 0 0 3px;
-            color: #0f172a;
+            color: #000000;
+            font-family: Georgia, "Times New Roman", serif;
             font-size: 1.5rem;
             font-weight: 900;
-            letter-spacing: 1px;
+            letter-spacing: 1.4px;
             line-height: 1.1;
         }
         .logo-text span {
@@ -743,6 +744,48 @@
         .arrow { width: 50px; height: 50px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; cursor: pointer; border: none; transition: 0.3s; }
         .arrow:hover { background: var(--secondary); }
 
+        /* --- PARTENAIRES --- */
+        .partners-section { padding: 70px 8% 90px; }
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 28px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .partner-card {
+            display: flex;
+            min-height: 330px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.04);
+            text-align: center;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .partner-card:hover { transform: translateY(-5px); border-color: rgba(0, 198, 255, 0.5); }
+        .partner-logo {
+            display: grid;
+            width: 100%;
+            height: 245px;
+            place-items: center;
+            overflow: hidden;
+            border-radius: 16px;
+            background: #fff;
+        }
+        .partner-logo img { display: block; width: 90%; height: 90%; object-fit: contain; }
+        .partner-card h3 { color: white; font-size: 1rem; letter-spacing: 0.04em; }
+        @media (max-width: 680px) {
+            .partners-section { padding: 50px 6% 65px; }
+            .partners-grid { grid-template-columns: 1fr; gap: 18px; }
+            .partner-card { min-height: 290px; padding: 24px; }
+            .partner-logo { height: 215px; }
+        }
+
         /* --- FOOTER --- */
         footer { background: var(--darker); padding: 100px 8% 40px; border-top: 1px solid rgba(255,255,255,0.05); }
         .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 60px; }
@@ -872,7 +915,7 @@
             }
         }
         .desktop-nav {
-            gap: 0.25rem;
+            gap: 0.55rem;
             margin-right: 0.6rem;
             padding: 4px 8px;
             background: rgba(15, 23, 42, 0.04);
@@ -1162,6 +1205,207 @@
             transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
         }
         .back-to-top.is-visible { opacity: 1; visibility: visible; transform: translateY(0); }
+        .director-launcher {
+            position: fixed;
+            z-index: 950;
+            left: 22px;
+            bottom: 22px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 48px;
+            padding: 0 18px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 16px;
+            background: rgba(10, 15, 26, 0.92);
+            color: white;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+            backdrop-filter: blur(14px);
+            font: inherit;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+        .director-launcher i {
+            color: var(--secondary);
+            font-size: 1rem;
+        }
+        .director-launcher:hover {
+            transform: translateY(-3px);
+            border-color: rgba(57, 214, 232, 0.55);
+            background: rgba(15, 23, 42, 0.98);
+        }
+        .director-modal {
+            position: fixed;
+            z-index: 2200;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background: rgba(3, 7, 18, 0.78);
+            backdrop-filter: blur(14px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+        .director-modal.is-open {
+            opacity: 1;
+            visibility: visible;
+        }
+        .director-modal-dialog {
+            position: relative;
+            width: min(920px, 100%);
+            max-height: min(720px, calc(100dvh - 48px));
+            overflow-y: auto;
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 28px;
+            background:
+                linear-gradient(135deg, rgba(22, 119, 255, 0.08), transparent 38%),
+                #0d1627;
+            box-shadow: 0 32px 90px rgba(0, 0, 0, 0.48);
+            transform: translateY(18px) scale(0.98);
+            transition: transform 0.25s ease;
+        }
+        .director-modal.is-open .director-modal-dialog {
+            transform: translateY(0) scale(1);
+        }
+        .director-modal-close {
+            position: absolute;
+            z-index: 2;
+            top: 18px;
+            right: 18px;
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 50%;
+            background: rgba(7, 11, 20, 0.72);
+            color: white;
+            cursor: pointer;
+        }
+        .director-modal-grid {
+            display: grid;
+            grid-template-columns: 0.78fr 1.22fr;
+            min-height: 520px;
+        }
+        .director-modal-photo {
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 28px 0 0 28px;
+            background:
+                radial-gradient(circle at 50% 26%, rgba(57, 214, 232, 0.22), transparent 30%),
+                linear-gradient(160deg, #17243a, #09101e);
+        }
+        .director-modal-photo::after {
+            content: "";
+            position: absolute;
+            right: -40%;
+            bottom: -25%;
+            width: 180%;
+            height: 52%;
+            border: 1px solid rgba(57, 214, 232, 0.18);
+            border-radius: 50%;
+            transform: rotate(-12deg);
+        }
+        .director-modal-photo img {
+            position: relative;
+            z-index: 1;
+            width: 92%;
+            max-height: 460px;
+            object-fit: contain;
+            object-position: bottom;
+        }
+        .director-modal-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 58px 48px;
+        }
+        .director-modal-eyebrow {
+            margin-bottom: 16px;
+            color: var(--secondary);
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+        .director-modal-content h2 {
+            margin-bottom: 22px;
+            color: white;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            line-height: 1.05;
+        }
+        .director-modal-quote {
+            position: relative;
+            margin-bottom: 24px;
+            padding: 4px 0 4px 24px;
+            border-left: 4px solid var(--secondary);
+            color: #eef7ff;
+            font-size: clamp(1.05rem, 2vw, 1.25rem);
+            font-weight: 700;
+            line-height: 1.65;
+        }
+        .director-modal-content p:last-of-type {
+            color: #b9c7da;
+            line-height: 1.8;
+        }
+        .director-modal-signature {
+            margin-top: 28px;
+            color: white;
+            font-weight: 800;
+        }
+        .director-modal-signature span {
+            display: block;
+            margin-top: 4px;
+            color: var(--secondary);
+            font-size: 0.7rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+        body.director-modal-open { overflow: hidden; }
+        @media (max-width: 700px) {
+            .director-launcher {
+                left: 14px;
+                bottom: 14px;
+                width: 48px;
+                justify-content: center;
+                padding: 0;
+            }
+            .director-launcher span { display: none; }
+            .director-modal {
+                align-items: end;
+                padding: 12px;
+            }
+            .director-modal-dialog {
+                max-height: calc(100dvh - 24px);
+                border-radius: 22px;
+            }
+            .director-modal-grid {
+                grid-template-columns: 1fr;
+            }
+            .director-modal-photo {
+                height: 210px;
+                border-radius: 22px 22px 0 0;
+            }
+            .director-modal-photo img {
+                width: auto;
+                max-width: 62%;
+                height: 210px;
+            }
+            .director-modal-content {
+                padding: 32px 24px 38px;
+            }
+            .director-modal-close {
+                top: 12px;
+                right: 12px;
+            }
+        }
         #activites { padding-top: 60px; padding-bottom: 65px; }
         .activities-heading { margin-bottom: 28px; }
         .activities-eyebrow {
@@ -1351,9 +1595,380 @@
             .activity-track { transition: none; }
             .news-track { transition: none; }
         }
+
+        /* ===== Modern visual refinement ===== */
+        :root {
+            --primary: #1677ff;
+            --secondary: #39d6e8;
+            --ink: #0b1220;
+            --surface: #111b2d;
+            --surface-light: #17243a;
+            --muted: #aebbd0;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 12% 8%, rgba(22, 119, 255, 0.08), transparent 24rem),
+                radial-gradient(circle at 88% 42%, rgba(57, 214, 232, 0.05), transparent 28rem),
+                #0a0f1a;
+            font-family: "Segoe UI", Inter, Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .skip-link {
+            position: fixed;
+            z-index: 3000;
+            top: 12px;
+            left: 12px;
+            transform: translateY(-160%);
+            padding: 10px 14px;
+            border-radius: 8px;
+            background: white;
+            color: #0f172a;
+            font-weight: 800;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+        .skip-link:focus { transform: translateY(0); }
+
+        header {
+            background: rgba(255, 255, 255, 0.94);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+        }
+
+        .desktop-nav a {
+            position: relative;
+            padding: 8px 2px;
+        }
+        .desktop-nav a::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: 2px;
+            left: 0;
+            height: 2px;
+            border-radius: 999px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transition: transform 0.2s ease;
+        }
+        .desktop-nav a:hover::after,
+        .desktop-nav a:focus-visible::after { transform: scaleX(1); }
+
+        .hero {
+            background-image:
+                linear-gradient(115deg, rgba(6, 11, 21, 0.94), rgba(7, 18, 37, 0.72) 58%, rgba(6, 11, 21, 0.86)),
+                url('Images/CENTRE.jpg');
+        }
+        .hero h1 {
+            max-width: 100%;
+            letter-spacing: -0.065em;
+        }
+        .hero p {
+            margin-inline: auto;
+        }
+        .hero-actions .btn {
+            min-height: 52px;
+            align-content: center;
+        }
+
+        .stats-container {
+            margin-top: -70px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .stat-card {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(145deg, rgba(22, 32, 53, 0.94), rgba(9, 15, 27, 0.96));
+            border-color: rgba(148, 163, 184, 0.16);
+        }
+        .stat-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 72px;
+            height: 3px;
+            border-radius: 999px;
+            background: var(--secondary);
+            transform: translateX(-50%);
+        }
+        .stat-card h2 {
+            margin-bottom: 8px;
+            font-size: clamp(2.2rem, 5vw, 3.2rem);
+            line-height: 1;
+        }
+
+        section {
+            width: 100%;
+        }
+        .section-title {
+            font-size: clamp(1.9rem, 4vw, 2.8rem);
+            letter-spacing: 0.03em;
+        }
+        .section-subtitle {
+            color: var(--muted);
+            line-height: 1.75;
+        }
+        .section-heading {
+            width: 100%;
+        }
+
+        .benefit-card,
+        .laboratory-card,
+        .training-card,
+        .service-card,
+        .team-member,
+        .news-carousel {
+            border-color: rgba(148, 163, 184, 0.16);
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.16);
+        }
+
+        .training-card,
+        .laboratory-card,
+        .service-card,
+        .team-member {
+            border-radius: 22px;
+        }
+
+        .laboratory-card:hover,
+        .training-card:hover,
+        .service-card:hover,
+        .team-member:hover,
+        .benefit-card:hover {
+            box-shadow: 0 24px 56px rgba(0, 0, 0, 0.28);
+        }
+
+        .training-card-visual,
+        .laboratory-visual,
+        .service-visual {
+            background-color: #101a2b;
+        }
+
+        footer {
+            border-top-color: rgba(148, 163, 184, 0.14);
+        }
+        .footer-grid {
+            max-width: 1180px;
+            margin-inline: auto;
+        }
+
+        @media (max-width: 1120px) {
+            .stats-container {
+                max-width: 1040px;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                margin-top: -55px;
+            }
+            section {
+                padding-inline: 5%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 14px;
+                margin-top: -32px;
+                padding-inline: 5%;
+            }
+            .stats-container .stat-card:last-child {
+                grid-column: 1 / -1;
+            }
+            .stat-card {
+                padding: 24px 16px;
+            }
+            section {
+                padding: 68px 5%;
+            }
+            .section-subtitle {
+                margin-bottom: 38px;
+            }
+            .benefits-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 14px;
+            }
+            .benefit-card {
+                padding: 24px 20px;
+            }
+            .training-grid,
+            .laboratories-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .logo-text span {
+                max-width: 180px;
+            }
+            .hero {
+                min-height: 82svh;
+                padding-top: 105px;
+            }
+            .hero h1 {
+                font-size: clamp(2.55rem, 14vw, 4rem);
+            }
+            .hero-actions {
+                max-width: 360px;
+                margin-inline: auto;
+            }
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            .stats-container .stat-card:last-child {
+                grid-column: auto;
+            }
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-brand {
+                align-items: flex-start;
+            }
+            .footer-brand img {
+                width: 88px;
+                height: 88px;
+            }
+        }
+
+        .centre-preview {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: clamp(28px, 5vw, 72px);
+            align-items: center;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: clamp(28px, 5vw, 58px);
+            overflow: hidden;
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 30px;
+            background:
+                radial-gradient(circle at 5% 0%, rgba(22, 119, 255, 0.12), transparent 35%),
+                linear-gradient(145deg, rgba(20, 32, 52, 0.96), rgba(8, 14, 25, 0.98));
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+        }
+        .centre-preview-copy { min-width: 0; }
+        .centre-preview-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 16px;
+            color: var(--secondary);
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+        .centre-preview h2 {
+            margin-bottom: 17px;
+            color: white;
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 1.1;
+        }
+        .centre-preview-copy > p {
+            max-width: 580px;
+            margin-bottom: 24px;
+            color: #b9c7da;
+            line-height: 1.8;
+        }
+        .centre-preview-points {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 28px;
+        }
+        .centre-preview-points span {
+            padding: 8px 12px;
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+            color: #d7e4f4;
+            font-size: 0.78rem;
+            font-weight: 650;
+        }
+        .centre-preview-link {
+            display: inline-flex;
+            min-height: 50px;
+            align-items: center;
+            justify-content: center;
+            gap: 11px;
+            padding: 0 21px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            font-size: 0.84rem;
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: 0 10px 28px rgba(22, 119, 255, 0.22);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .centre-preview-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px rgba(22, 119, 255, 0.32);
+        }
+        .centre-preview-visual {
+            position: relative;
+            min-height: 340px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 24px;
+            background: #101a2b;
+        }
+        .centre-preview-visual img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-height: 340px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .centre-preview:hover .centre-preview-visual img { transform: scale(1.035); }
+        .centre-preview-visual::after {
+            position: absolute;
+            inset: 30% 0 0;
+            background: linear-gradient(transparent, rgba(5, 11, 22, 0.82));
+            content: "";
+            pointer-events: none;
+        }
+        .centre-preview-caption {
+            position: absolute;
+            z-index: 1;
+            right: 20px;
+            bottom: 20px;
+            left: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+        }
+        .centre-preview-caption i {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            flex: 0 0 auto;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 14px;
+            background: rgba(7, 11, 20, 0.65);
+            color: var(--secondary);
+        }
+        .centre-preview-caption strong { display: block; font-size: 0.9rem; }
+        .centre-preview-caption span { color: #d0dbea; font-size: 0.75rem; }
+        @media (max-width: 760px) {
+            .centre-preview { grid-template-columns: 1fr; }
+            .centre-preview-visual,
+            .centre-preview-visual img { min-height: 260px; }
+        }
+        @media (max-width: 480px) {
+            .centre-preview { padding: 25px 20px; border-radius: 23px; }
+            .centre-preview-visual,
+            .centre-preview-visual img { min-height: 220px; }
+            .centre-preview-link { width: 100%; }
+        }
 </style>
+<link rel="stylesheet" href="site-menu.css">
+<script src="site-menu.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Aller au contenu principal</a>
 
 <header>
     <a href="#accueil" class="logo-container" aria-label="Retour à l'accueil">
@@ -1364,8 +1979,9 @@
         </div>
     </a>
 
-    <nav class="desktop-nav" aria-label="Menu principal">
+    <nav class="desktop-nav site-primary-nav" aria-label="Menu principal">
         <a href="#accueil">Accueil</a>
+        <a href="centre.html">Qui sommes-nous ?</a>
         <a href="#activites">Activités</a>
         <a href="#laboratoires">Laboratoires</a>
         <a href="#formations">Formations</a>
@@ -1374,19 +1990,19 @@
         <a href="#contact">Contact</a>
     </nav>
 
-    <button class="menu-btn" onclick="toggleMenu()" aria-label="Ouvrir le menu" aria-controls="navOverlay" aria-expanded="false">
+    <button class="menu-btn site-menu-toggle" aria-label="Ouvrir le menu" aria-controls="navOverlay" aria-expanded="false">
         <i class="fas fa-bars"></i>
     </button>
 </header>
 
-<nav class="nav-overlay" id="navOverlay" aria-label="Menu principal">
+<nav class="nav-overlay site-nav-overlay" id="navOverlay" aria-label="Menu principal">
     <button class="close-menu" onclick="toggleMenu()" aria-label="Fermer le menu">
         <i class="fas fa-times"></i>
     </button>
     <span class="nav-section-label">Menu principal</span>
     <a href="#accueil" onclick="toggleMenu()">Accueil</a>
     <a href="#activites" onclick="toggleMenu()">Activités</a>
-    <a href="#propos" onclick="toggleMenu()">À propos</a>
+    <a href="centre.html" onclick="toggleMenu()">Qui sommes-nous ?</a>
     <a href="#laboratoires" onclick="toggleMenu()">Laboratoires</a>
     <a href="#formations" onclick="toggleMenu()">Formations</a>
     <a href="#services" onclick="toggleMenu()">Services</a>
@@ -1397,7 +2013,7 @@
 </nav>
 
 <section class="hero" id="accueil">
-    <div class="hero-content">
+    <div class="hero-content" id="main-content" tabindex="-1">
     <span class="hero-kicker" data-aos="fade-down"><i class="fas fa-location-dot" aria-hidden="true"></i> Géomatique · Formation · Innovation</span>
     <h1 data-aos="fade-down" data-aos-duration="1200">CENTEC GEO</h1>
     <p data-aos="fade-up" data-aos-delay="400">Maîtriser la géomatique pour mieux comprendre et gérer les territoires</p>
@@ -1510,48 +2126,31 @@
     </div>
 </section>
 
-<section id="propos">
-    <div class="content-box director-box" data-aos="fade-up">
-        <div style="text-align: center;">
-            <img src="Images/wili 1 (2).png" alt="Président CENTEC GEO" class="director-photo" loading="lazy">
-            <div class="director-name">WILFRIED CODJO</div>
-            <div class="director-title">DIRECTEUR GENERAL- GÉOMATICIEN</div>
+<section class="propos-extra" id="centre-preview" aria-labelledby="centrePreviewTitle">
+    <a class="centre-preview" href="centre.html" aria-label="Découvrir le CENTEC GEO et ses projets">
+        <div class="centre-preview-copy">
+            <span class="centre-preview-eyebrow"><i class="fas fa-compass" aria-hidden="true"></i> Le centre · Notre expertise · Nos projets</span>
+            <h2 id="centrePreviewTitle">CENTEC GEO en action</h2>
+            <p>Découvrez notre mission, nos domaines d’expertise et les projets que nous réalisons pour mieux comprendre et accompagner les territoires.</p>
+            <div class="centre-preview-points" aria-label="Domaines d’intervention">
+                <span>SIG & cartographie</span>
+                <span>Télédétection</span>
+                <span>Collecte terrain</span>
+                <span>Drone & photogrammétrie</span>
+            </div>
+            <span class="centre-preview-link">Découvrir le centre <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
         </div>
-        <div>
-            <h2 style="color: var(--secondary); margin-bottom: 25px;">Le Mot du Directeur</h2>
-            <p style="font-style: italic; font-size: 1.15rem; color: #fff; border-left: 4px solid var(--primary); padding-left: 25px; margin-bottom: 25px;">
-                "Transformer chaque donnée territoriale en une décision stratégique éclairée est au cœur de notre engagement."
-            </p>
-            <p style="color: #a0aec0;">Le <strong>CENTEC GEO</strong> est une institution de référence en Côte d'Ivoire. Nous formons les cadres de demain aux outils SIG et à la télédétection.</p>
+        <div class="centre-preview-visual" aria-hidden="true">
+            <img src="Images/action.jpg" alt="" loading="lazy">
+            <div class="centre-preview-caption">
+                <i class="fas fa-globe-africa" aria-hidden="true"></i>
+                <div>
+                    <strong>La géomatique au service des territoires</strong>
+                    <span>Expertise, innovation et impact local</span>
+                </div>
+            </div>
         </div>
-    
-    </div>
-</section>
-<section class="propos-extra" data-aos="fade-up">
-    <div class="propos-header">
-        <h2 class="section-title">CENTEC GEO en action</h2>
-        <p class="section-subtitle">Découvrez notre expertise, notre mission et notre engagement pour une géomatique utile aux territoires.</p>
-    </div>
-    <div class="panels-grid">
-        <div class="intro-panel">
-            <span class="tag">Notre identité</span>
-            <img src="CENTEC GEO LOGO.png" alt="CENTEC GEO" loading="lazy">
-            <h2>CENTEC GEO</h2>
-            <p>Le CENTEC GEO (Centre National d’Étude en Territoire et Cartographie – Côte d’Ivoire) forme des experts en géomatique, SIG, télédétection et cartographie digitale.</p>
-            <p>Nous accompagnons les organisations publiques et privées avec des formations orientées vers l’opérationnel et les usages métiers.</p>
-        </div>
-        <div class="white-card">
-            <span class="eyebrow">Notre engagement</span>
-            <h3>Vision et mission</h3>
-            <p>Nous voulons faire de la géomatique un levier stratégique pour la gestion territoriale, en alliant innovation, pédagogie et accompagnement terrain.</p>
-            <ul>
-                <li>Formations pratiques basées sur des cas réels</li>
-                <li>Accompagnement personnalisé pour chaque projet</li>
-                <li>Solutions géospatiales adaptées aux besoins locaux</li>
-            </ul>
-            <p>Chaque action vise à renforcer les compétences et à faciliter la prise de décision pour les décideurs et les professionnels du territoire.</p>
-        </div>
-    </div>
+    </a>
 </section>
 
 <section id="laboratoires" aria-labelledby="laboratoriesTitle">
@@ -1579,7 +2178,7 @@
         </article>
         <article class="laboratory-card" data-aos="fade-up" data-aos-delay="150">
             <div class="laboratory-visual">
-                <img src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Drone professionnel en mission aérienne au-dessus d’un paysage" width="1000" height="667" loading="lazy">
+                <img src="Images/CENTEC SPACE.jpg" alt="Drone professionnel en mission aérienne au-dessus d’un paysage" width="1000" height="667" loading="lazy">
                 <span class="laboratory-icon"><i class="fas fa-drone" aria-hidden="true"></i></span>
             </div>
             <div class="laboratory-content">
@@ -1617,7 +2216,7 @@
                 <ul class="training-tags" aria-label="Compétences et outils">
                     <li>QGIS</li><li>Géotraitement</li><li>Analyse spatiale</li><li>Webmapping</li>
                 </ul>
-                <p class="training-cost"><i class="fas fa-tag" aria-hidden="true"></i> Coût de la formation : <strong>150 000 FCFA</strong></p>
+                <p class="training-cost"><i class="fas fa-tag" aria-hidden="true"></i> Coût de la formation : <strong>200 000 FCFA</strong></p>
                 <span class="training-card-cta">Explorer le programme complet <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
             </div>
         </a>
@@ -1651,7 +2250,7 @@
                 <ul class="training-tags" aria-label="Compétences et outils">
                     <li>KoboToolbox</li><li>OSMTracker</li><li>QField</li><li>QGIS</li><li>SPSS</li>
                 </ul>
-                <p class="training-cost"><i class="fas fa-tag" aria-hidden="true"></i> Coût de la formation : <strong>70 000 F</strong></p>
+                <p class="training-cost"><i class="fas fa-tag" aria-hidden="true"></i> Coût de la formation : <strong>80 000 FCFA</strong></p>
                 <span class="training-card-cta">Voir le contenu de la formation <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
             </div>
         </a>
@@ -1668,6 +2267,7 @@
                 <ul class="training-tags" aria-label="Compétences et outils">
                     <li>Cartographie</li><li>Drone</li><li>Télédétection</li><li>Collecte</li><li>Reporting</li>
                 </ul>
+                <p class="training-cost"><i class="fas fa-tag" aria-hidden="true"></i> Coût de la formation : <strong>300 000 FCFA</strong></p>
                 <span class="training-card-cta">Découvrir le programme <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
             </div>
         </a>
@@ -1769,7 +2369,7 @@
                 <article class="news-card" role="group" aria-roledescription="diapositive" aria-label="1 sur 2">
                     <div class="news-video-wrapper">
                         <video class="news-video" controls playsinline webkit-playsinline preload="metadata" poster="Images/image graduation.jpg">
-                            <source src="VIDEO/Video graduation.mp4" type="video/mp4">
+                            <source src="VIDEO/Video graduation mobile.mp4" type="video/mp4">
                             Votre navigateur ne supporte pas la lecture vidéo.
                         </video>
                     </div>
@@ -1860,6 +2460,25 @@
     </p>
 </section>
 
+<section class="partners-section" id="partenaires" aria-labelledby="partnersTitle">
+    <h2 class="section-title" id="partnersTitle" data-aos="fade-up">Ils nous font confiance</h2>
+    <p class="section-subtitle" data-aos="fade-up">Deux identités liées aux enjeux des territoires, de la recherche urbaine et de l’impact.</p>
+    <div class="partners-grid">
+        <article class="partner-card" data-aos="fade-up">
+            <div class="partner-logo">
+                <img src="Images/CRAU.jpg" alt="Logo du CRAU, Centre de Recherches Architecturales et Urbaines" loading="lazy">
+            </div>
+            <h3>CRAU — Centre de Recherches Architecturales et Urbaines</h3>
+        </article>
+        <article class="partner-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="partner-logo">
+                <img src="Images/HAA.jpg" alt="Logo de Climax Impact, partenaire du CENTEC GEO" loading="lazy">
+            </div>
+            <h3>Climax Impact</h3>
+        </article>
+    </div>
+</section>
+
 <footer id="contact">
     <div class="footer-grid">
         <div>
@@ -1899,13 +2518,79 @@
 </footer>
 
 <div class="scroll-progress" aria-hidden="true"></div>
+<button class="director-launcher" id="directorLauncher" type="button" aria-haspopup="dialog" aria-controls="directorModal">
+    <i class="fas fa-user-tie" aria-hidden="true"></i>
+    <span>Mot du directeur</span>
+</button>
 <button class="back-to-top" id="backToTop" type="button" aria-label="Retour en haut de page">
     <i class="fas fa-arrow-up" aria-hidden="true"></i>
 </button>
 
+<div class="director-modal" id="directorModal" role="dialog" aria-modal="true" aria-labelledby="directorModalTitle" aria-hidden="true">
+    <div class="director-modal-dialog" role="document">
+        <button class="director-modal-close" id="directorModalClose" type="button" aria-label="Fermer le mot du directeur">
+            <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+        <div class="director-modal-grid">
+            <div class="director-modal-photo">
+                <img src="Images/wili 1 (2).png" alt="Wilfried Codjo, Directeur général du CENTEC GEO">
+            </div>
+            <div class="director-modal-content">
+                <span class="director-modal-eyebrow">Édito · Direction générale</span>
+                <h2 id="directorModalTitle">Le mot du directeur</h2>
+                <blockquote class="director-modal-quote">
+                    « Transformer chaque donnée territoriale en une décision stratégique éclairée est au cœur de notre engagement. »
+                </blockquote>
+                <p>Le <strong>CENTEC GEO</strong> est une institution de référence en Côte d’Ivoire. Nous formons les cadres de demain aux outils du SIG, de la télédétection et de la géomatique appliquée, tout en accompagnant les projets qui contribuent à mieux comprendre et gérer les territoires.</p>
+                <div class="director-modal-signature">
+                    WILFRIED CODJO
+                    <span>Directeur général · Géomaticien</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
+
+    // ===== DIRECTOR MESSAGE MODAL =====
+    const directorLauncher = document.getElementById('directorLauncher');
+    const directorModal = document.getElementById('directorModal');
+    const directorModalClose = document.getElementById('directorModalClose');
+    let directorLastFocus = null;
+
+    function openDirectorModal() {
+        if (!directorModal) return;
+        directorLastFocus = document.activeElement;
+        directorModal.classList.add('is-open');
+        directorModal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('director-modal-open');
+        directorLauncher?.setAttribute('aria-expanded', 'true');
+        window.setTimeout(() => directorModalClose?.focus(), 50);
+    }
+
+    function closeDirectorModal() {
+        if (!directorModal) return;
+        directorModal.classList.remove('is-open');
+        directorModal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('director-modal-open');
+        directorLauncher?.setAttribute('aria-expanded', 'false');
+        if (directorLastFocus instanceof HTMLElement) directorLastFocus.focus();
+    }
+
+    directorLauncher?.addEventListener('click', openDirectorModal);
+    window.openDirectorModal = openDirectorModal;
+    directorModalClose?.addEventListener('click', closeDirectorModal);
+    directorModal?.addEventListener('click', event => {
+        if (event.target === directorModal) closeDirectorModal();
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && directorModal?.classList.contains('is-open')) {
+            closeDirectorModal();
+        }
+    });
 
     // ===== AOS =====
     if (window.AOS) {
