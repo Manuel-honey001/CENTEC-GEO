@@ -1274,6 +1274,8 @@
             .hero .cta-hero { justify-content: center; width: min(100%, 340px); }
         }
     </style>
+    <link rel="stylesheet" href="site-menu.css">
+    <script src="site-menu.js" defer></script>
 </head>
 <body>
 
@@ -1287,14 +1289,15 @@
                     <p>Centre National d'Étude en Territoire et Cartographie CI</p>
                 </div>
             </a>
-            <nav>
+            <nav class="site-primary-nav">
                 <a href="#accueil">Accueil</a>
+                <a href="centre.html">Qui sommes-nous ?</a>
                 <a href="#cohorte-2">Cohorte 2</a>
                 <a href="#modules">Parcours</a>
                 <a href="#pourquoi">Avantages</a>
                 <a href="#contact">Contact</a>
             </nav>
-            <button class="hamburger" id="hamburger" type="button" aria-label="Ouvrir le menu" aria-controls="navOverlay" aria-expanded="false">
+            <button class="hamburger site-menu-toggle" id="hamburger" type="button" aria-label="Ouvrir le menu" aria-controls="navOverlay" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -1303,8 +1306,10 @@
     </header>
 
     <!-- MOBILE NAV OVERLAY -->
-    <div class="nav-overlay" id="navOverlay">
+    <div class="nav-overlay site-nav-overlay" id="navOverlay" aria-label="Menu principal">
+        <button class="close-menu" type="button" aria-label="Fermer le menu"><i class="fas fa-times" aria-hidden="true"></i></button>
         <a href="#accueil" onclick="closeMenu()">Accueil</a>
+        <a href="centre.html">Qui sommes-nous ?</a>
         <a href="#cohorte-2" onclick="closeMenu()">Cohorte 2</a>
         <a href="#modules" onclick="closeMenu()">Parcours intégré</a>
         <a href="#pourquoi" onclick="closeMenu()">Avantages</a>
@@ -1469,8 +1474,8 @@
                 <p>Fondamentaux, analyse avancée et expertise réunis dans un même parcours.</p>
             </div>
             <div class="program-price">150 000 <span>FCFA</span></div>
-            <a class="program-enrollment-cta" href="https://wa.me/2250713177415?text=Bonjour%2C%20je%20souhaite%20m%E2%80%99inscrire%20au%20programme%20complet%20TeleSense%20Pro%20au%20tarif%20unique%20de%20150%20000%20FCFA." target="_blank" rel="noopener noreferrer">
-                Demander mon inscription <i class="fab fa-whatsapp" aria-hidden="true"></i>
+            <a class="program-enrollment-cta" href="https://forms.gle/6qdyZPavSLq2ienc6" target="_blank" rel="noopener noreferrer">
+                S’inscrire maintenant <i class="fas fa-arrow-right" aria-hidden="true"></i>
             </a>
         </div>
     </section>
@@ -1635,12 +1640,6 @@
 
         const hamburger = document.getElementById('hamburger');
         const navOverlay = document.getElementById('navOverlay');
-
-        hamburger.addEventListener('click', () => {
-            const isOpen = navOverlay.classList.toggle('active');
-            hamburger.setAttribute('aria-expanded', String(isOpen));
-            hamburger.setAttribute('aria-label', isOpen ? 'Fermer le menu' : 'Ouvrir le menu');
-        });
 
         function closeMenu() {
             navOverlay.classList.remove('active');
