@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2">
+    <link rel="icon" type="image/png" sizes="512x512" href="./favicon.png?v=2">
     <title>E-Enquêteur : Collecte et Traitement de Données | CENTEC GEO</title>
     
     <!-- Google Fonts -->
@@ -671,34 +672,37 @@
             .site-footer-links { gap: 10px 16px; }
         }
     </style>
+    <link rel="stylesheet" href="site-menu.css">
+    <script src="site-menu.js" defer></script>
 </head>
 <body>
     
 <header class="site-header" id="siteHeader">
-    <a href="#" class="logo-container" aria-label="Retour en haut de page">
+    <a href="index.html#accueil" class="logo-container" aria-label="Retour au site principal du CENTEC GEO">
         <img src="CENTEC GEO LOGO.png" alt="Logo CENTEC GEO" loading="lazy">
         <div class="logo-text">
             <h2>CENTEC GEO</h2>
             <span>E-Enquêteur</span>
         </div>
     </a>
-    <nav class="desktop-nav" aria-label="Menu principal">
+    <nav class="desktop-nav site-primary-nav" aria-label="Menu principal">
         <a href="index.html#accueil">Accueil</a>
+        <a href="centre.html">Qui sommes-nous ?</a>
         <a href="index.html#formations">Formations</a>
         <a href="index.html#actualites">Actualités</a>
         <a href="#contact">Contact</a>
     </nav>
-    <button class="menu-btn" onclick="toggleMenu()" aria-label="Ouvrir le menu">
+    <button class="menu-btn site-menu-toggle" aria-label="Ouvrir le menu" aria-controls="navOverlay" aria-expanded="false">
         <i class="fas fa-bars"></i>
     </button>
 </header>
 
-<nav class="nav-overlay" id="navOverlay" aria-label="Menu principal">
+<nav class="nav-overlay site-nav-overlay" id="navOverlay" aria-label="Menu principal">
     <button class="close-menu" onclick="toggleMenu()" aria-label="Fermer le menu">
         <i class="fas fa-times"></i>
     </button>
     <a href="index.html#accueil" onclick="toggleMenu()">Accueil</a>
-    <a href="index.html#propos" onclick="toggleMenu()">À Propos</a>
+    <a href="centre.html">Qui sommes-nous ?</a>
     <a href="index.html#formations" onclick="toggleMenu()">Formations</a>
     <a href="index.html#services" onclick="toggleMenu()">Services</a>
     <a href="index.html#actualites" onclick="toggleMenu()">Actualités</a>
@@ -717,7 +721,7 @@
             <span class="hero-subtitle">Formation Professionnelle</span>
             <h1>Collecte et Traitement<br>de Données</h1>
             <p>Développez des compétences immédiatement applicables, recherchées par les ONG, les bureaux d'études et les institutions publiques.</p>
-            <a href="#contact" class="btn">S'inscrire à la formation</a>
+            <a href="https://forms.gle/6qdyZPavSLq2ienc6" class="btn" target="_blank" rel="noopener noreferrer">S’inscrire maintenant</a>
         </div>
     </section>
 
