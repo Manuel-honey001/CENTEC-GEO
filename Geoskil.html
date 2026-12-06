@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" href="favicon.png">
-    <title>GEOSKILL | Programme Professionnel en Géomatique Appliquée</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2">
+    <link rel="icon" type="image/png" sizes="512x512" href="./favicon.png?v=2">
+    <title>GEOSKIL | Formation professionnelle en géomatique appliquée – CENTEC GEO</title>
+    <meta name="description" content="Avec GEOSKIL, apprenez la géomatique par la pratique : cartographie, SIG, collecte terrain, drone et télédétection.">
 
     <!-- Icônes et Animations -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -205,33 +207,286 @@
             .desktop-nav.header-nav a { padding: 0.4rem 0.55rem; font-size: 0.68rem; }
             .nav-overlay, .nav-overlay.active { inset-block-start: 116px; }
         }
+
+        :root {
+            --accent: #f7b733;
+            --transition: all 0.28s ease;
+        }
+
+        html { scroll-padding-top: 110px; }
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background: #070d18;
+            background-image:
+                radial-gradient(ellipse at 12% 18%, rgba(0, 198, 255, 0.1), transparent 35%),
+                radial-gradient(ellipse at 88% 55%, rgba(11, 94, 215, 0.1), transparent 38%);
+        }
+        header { padding-inline: max(5%, calc((100% - 1280px) / 2)); }
+        .hero {
+            position: relative;
+            isolation: isolate;
+            min-height: min(840px, 100svh);
+            max-width: none;
+            padding: 150px max(7%, calc((100% - 1200px) / 2)) 110px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+            gap: clamp(35px, 6vw, 88px);
+            align-items: center;
+            text-align: left;
+            background:
+                radial-gradient(ellipse at 75% 42%, rgba(0, 198, 255, 0.13), transparent 36%),
+                linear-gradient(130deg, #081222 0%, #0a1830 55%, #07101f 100%);
+        }
+        .hero::before {
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+            background-size: 54px 54px;
+            content: "";
+            mask-image: linear-gradient(90deg, transparent, #000 55%, #000);
+        }
+        .hero-copy { max-width: 650px; }
+        .edition-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 24px;
+            padding: 8px 13px;
+            border: 1px solid rgba(0,198,255,.28);
+            border-radius: 999px;
+            background: rgba(0,198,255,.08);
+            color: #b7efff;
+            font-size: .72rem;
+            letter-spacing: .12em;
+            box-shadow: none;
+        }
+        .edition-badge i { color: var(--secondary); }
+        .hero h1 {
+            margin: 0 0 14px;
+            font-size: clamp(3.8rem, 8vw, 7rem);
+            line-height: .96;
+            letter-spacing: -.06em;
+        }
+        .hero h1 span {
+            display: block;
+            color: transparent;
+            background: linear-gradient(100deg, #fff 4%, #75dcff 60%, #f7b733 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+        }
+        .hero .hero-lead {
+            max-width: 590px;
+            margin: 0 0 16px;
+            color: #edf5ff;
+            font-size: clamp(1.15rem, 2vw, 1.55rem);
+            font-weight: 650;
+            line-height: 1.45;
+            letter-spacing: normal;
+            text-transform: none;
+        }
+        .hero .hero-description {
+            max-width: 560px;
+            margin: 0 0 28px;
+            color: #aab9ce;
+            font-size: 1rem;
+            line-height: 1.8;
+            letter-spacing: normal;
+            text-transform: none;
+        }
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+        .hero-button {
+            display: inline-flex;
+            min-height: 52px;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 0 20px;
+            border: 1px solid rgba(255,255,255,.14);
+            border-radius: 14px;
+            color: #f8fafc;
+            background: linear-gradient(115deg, #0879dc, #05a5c9);
+            font-size: .9rem;
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: 0 12px 30px rgba(0,126,205,.22);
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        .hero-button:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(0,126,205,.35); }
+        .hero-button--secondary { background: rgba(255,255,255,.06); box-shadow: none; }
+        .hero-visual {
+            position: relative;
+            min-height: 430px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,.18);
+            border-radius: 32px;
+            background: #15243a;
+            box-shadow: 0 35px 90px rgba(0,0,0,.4);
+            transform: rotate(1.2deg);
+        }
+        .hero-visual::after {
+            position: absolute;
+            inset: 35% 0 0;
+            background: linear-gradient(transparent, rgba(3,10,22,.86));
+            content: "";
+        }
+        .hero-visual img { width: 100%; height: 100%; min-height: 430px; position: absolute; inset: 0; object-fit: cover; object-position: center; }
+        .hero-visual .hero-visual-mark {
+            position: absolute;
+            z-index: 1;
+            top: 20px;
+            left: 20px;
+            width: min(240px, 60%);
+            height: auto;
+            min-height: 0;
+            inset: 20px auto auto 20px;
+            object-fit: contain;
+            padding: 12px;
+            border-radius: 16px;
+            background: rgba(255,255,255,.94);
+            box-shadow: 0 12px 30px rgba(0,0,0,.22);
+        }
+        .hero-visual-caption { position: absolute; z-index: 1; right: 24px; bottom: 24px; left: 24px; color: #fff; }
+        .hero-visual-caption span { display: block; color: #69e1ff; font-size: .72rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+        .hero-visual-caption strong { display: block; margin-top: 5px; font-size: clamp(1.25rem, 2.4vw, 1.8rem); line-height: 1.2; }
+
+        .info-bar {
+            width: min(1120px, calc(100% - 40px));
+            grid-template-columns: repeat(3, minmax(0,1fr));
+            gap: 0;
+            margin: -42px auto 30px;
+            padding: 0;
+            overflow: hidden;
+            border: 1px solid rgba(144,184,220,.15);
+            border-radius: 20px;
+            background: #101b2c;
+            box-shadow: 0 20px 55px rgba(0,0,0,.28);
+        }
+        .info-bar-item { min-height: 130px; padding: 24px 18px; }
+        .info-bar-item + .info-bar-item { border-left: 1px solid rgba(255,255,255,.08); }
+        .info-bar-item i { margin-bottom: 8px; color: #48d8f6; font-size: 1.35rem; }
+        .info-bar-item h4 { font-size: .78rem; letter-spacing: .1em; }
+        .info-bar-item p { color: #aab9ce; }
+
+        section:not(.hero) { width: min(1200px, 100%); padding: 84px 30px; }
+        .section-heading { max-width: 700px; margin: 0 auto 34px; text-align: center; }
+        .section-eyebrow { color: #5bdcf6; font-size: .74rem; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; }
+        .section-title { margin: 9px 0 12px; font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: -.035em; text-transform: none; }
+        .section-title::after { width: 54px; margin: 16px auto 0; background: linear-gradient(90deg, #00c6ff, #f7b733); }
+        .section-description { color: #9dafc5; font-size: 1rem; }
+        .modules { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+        .module-card {
+            position: relative;
+            min-height: 230px;
+            padding: 26px;
+            overflow: hidden;
+            border-color: rgba(148,163,184,.13);
+            border-radius: 20px;
+            background: linear-gradient(145deg, rgba(18,31,51,.96), rgba(11,20,35,.95));
+            text-align: left;
+        }
+        .module-card::after { position: absolute; top: -48px; right: -48px; width: 130px; height: 130px; border: 1px solid rgba(0,198,255,.12); border-radius: 50%; content: ""; }
+        .module-card:hover { transform: translateY(-5px); border-color: rgba(0,198,255,.42); box-shadow: 0 18px 36px rgba(0,0,0,.24); }
+        .module-card i { margin-bottom: 22px; color: #54dffc; font-size: 1.55rem; }
+        .module-card h3 { margin-bottom: 9px; font-size: 1.05rem; letter-spacing: .015em; }
+        .module-card p { color: #aab9ce; font-size: .88rem; }
+        .module-number { position: absolute; top: 22px; right: 22px; color: rgba(203,213,225,.28); font-size: .75rem; font-weight: 800; letter-spacing: .1em; }
+
+        #secteurs { padding-top: 54px !important; }
+        .why-grid { gap: 18px; margin-top: 0; }
+        .why-box { padding: 30px; border-color: rgba(148,163,184,.13); border-radius: 20px; background: #101b2c; }
+        .why-box:hover { transform: translateY(-4px); border-color: rgba(247,183,51,.5); background: #132139; }
+        .why-box > div:first-child { margin-bottom: 16px; }
+        .why-box > div:first-child i { color: #f7b733; }
+        .why-box > div:first-child h3 { font-size: 1.1rem; }
+        .why-box .list-item { align-items: flex-start; font-size: .9rem; }
+        .why-box .list-item i { margin-top: 4px; font-size: .85rem; }
+
+        .software-section { margin: 0 auto; padding: 50px 30px !important; border-block: 1px solid rgba(255,255,255,.07); }
+        .software-section h3 { margin-bottom: 25px; font-size: 1.45rem; text-transform: none; }
+        .software-item { padding: 12px 18px; border-color: rgba(148,163,184,.14); border-radius: 14px; background: rgba(255,255,255,.035); }
+        .software-item img { max-width: 38px; object-fit: contain; }
+        .software-item:hover { transform: translateY(-3px); }
+        .cta-final { padding: clamp(38px, 7vw, 78px) 25px; border-color: rgba(0,198,255,.2); border-radius: 28px; background: radial-gradient(ellipse at 50% 0%, rgba(0,198,255,.14), transparent 55%), #101b2c; }
+        .cta-final h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -.03em; }
+        .cta-final > p { max-width: 630px; margin: 0 auto 25px; }
+        .btn-huge { margin-bottom: 32px; padding: 17px 26px; border-radius: 14px; font-size: 1rem; }
+        .contact-footer { gap: 18px 32px; }
+        .contact-link { font-size: .9rem; }
+        footer { margin-top: 55px; padding: 35px 24px; }
+        footer .desktop-nav { justify-content: center; flex-wrap: wrap; gap: 12px 22px; margin-top: 20px; }
+        footer .desktop-nav a { color: #a0aec0; text-decoration: none; }
+        footer .desktop-nav a:hover { color: #fff; }
+        .hero:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid #f7b733; outline-offset: 4px; }
+
+        @media (max-width: 900px) {
+            .hero { min-height: auto; grid-template-columns: minmax(0,1fr) minmax(250px,.8fr); gap: 28px; padding-top: 170px; }
+            .hero-visual, .hero-visual img { min-height: 360px; }
+            .modules { grid-template-columns: repeat(2, minmax(0,1fr)); }
+        }
+        @media (max-width: 640px) {
+            .hero { grid-template-columns: 1fr; gap: 32px; padding: 145px 22px 90px; }
+            .hero-copy { max-width: none; }
+            .hero h1 { font-size: clamp(3.5rem, 17vw, 5rem); }
+            .hero-lead { font-size: 1.12rem; }
+            .hero-description { font-size: .94rem; }
+            .hero-actions { display: grid; grid-template-columns: 1fr; }
+            .hero-button { width: 100%; }
+            .hero-visual { min-height: 300px; margin-inline: 5px; transform: none; }
+            .hero-visual img { min-height: 300px; }
+            .info-bar { grid-template-columns: 1fr; margin-top: -36px; }
+            .info-bar-item { display: grid; grid-template-columns: 34px 1fr; min-height: auto; column-gap: 12px; padding: 17px 20px; text-align: left; }
+            .info-bar-item + .info-bar-item { border-top: 1px solid rgba(255,255,255,.08); border-left: 0; }
+            .info-bar-item i { grid-row: span 2; align-self: center; margin: 0; }
+            .info-bar-item h4 { margin: 0; }
+            section:not(.hero) { padding: 62px 20px; }
+            .modules { grid-template-columns: 1fr; gap: 12px; }
+            .module-card { min-height: 0; padding: 23px; }
+            .why-grid { grid-template-columns: 1fr; }
+            .software-grid { gap: 10px; }
+            .software-item { flex: 1 1 145px; justify-content: center; padding: 11px 12px; font-size: .82rem; }
+            .contact-footer { align-items: flex-start; }
+            .contact-link { overflow-wrap: anywhere; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+        }
     </style>
+    <link rel="stylesheet" href="site-menu.css">
+    <script src="site-menu.js" defer></script>
 </head>
 <body>
 
 <header>
-    <a href="#" class="logo-container">
+    <a href="index.html#accueil" class="logo-container" aria-label="Retour au site principal du CENTEC GEO">
         <img src="CENTEC GEO LOGO.png" alt="Logo CENTEC GEO" loading="lazy">
         <div class="logo-text">
             <h2>CENTEC GEO</h2>
             <span>Centre National d'Étude en Territoire et Cartographie CI</span>
         </div>
     </a>
-    <nav class="desktop-nav header-nav" aria-label="Menu principal">
+    <nav class="desktop-nav header-nav site-primary-nav" aria-label="Menu principal">
         <a href="#accueil">Accueil</a>
+        <a href="centre.html">Qui sommes-nous ?</a>
         <a href="#programme">Programme</a>
         <a href="#secteurs">Secteurs</a>
         <a href="#logiciels">Logiciels</a>
     </nav>
-    <button class="menu-btn" onclick="toggleMenu()" aria-label="Ouvrir le menu"><i class="fas fa-bars"></i></button>
+    <button class="menu-btn site-menu-toggle" aria-label="Ouvrir le menu" aria-controls="navOverlay" aria-expanded="false"><i class="fas fa-bars"></i></button>
 </header>
 
 <!-- MENU DROITE RESPONSIVE -->
-<nav class="nav-overlay" id="navOverlay" aria-label="Menu principal">
+<nav class="nav-overlay site-nav-overlay" id="navOverlay" aria-label="Menu principal">
     <button class="close-menu" onclick="toggleMenu()" aria-label="Fermer le menu">
         <i class="fas fa-times"></i>
     </button>
     <a href="#accueil" onclick="toggleMenu()">Accueil</a>
+    <a href="centre.html">Qui sommes-nous ?</a>
     <a href="#programme" onclick="toggleMenu()">Programme</a>
     <a href="#secteurs" onclick="toggleMenu()">Secteurs & Avantages</a>
     <a href="#logiciels" onclick="toggleMenu()">Logiciels</a>
@@ -239,19 +494,31 @@
 </nav>
 
 <section class="hero" id="accueil">
-    <div class="edition-badge" data-aos="fade-down" data-aos-duration="1000">2ème ÉDITION</div>
-    <h1 data-aos="fade-down" data-aos-duration="1200">GEOSKILL</h1>
-    <p data-aos="fade-up" data-aos-delay="400">Programme Professionnel en Géomatique Appliquée</p>
-    <p style="font-size: 1.1rem; color: #a0aec0; text-transform: none; max-width: 700px; font-style: italic; margin-bottom: 0;" data-aos="fade-up" data-aos-delay="500">
-        "Développez des compétences géospatiales de pointe pour piloter efficacement vos projets."
-    </p>
+    <div class="hero-copy">
+        <div class="edition-badge" data-aos="fade-down"><i class="fa-solid fa-compass-drafting" aria-hidden="true"></i> APPRENDRE · PRATIQUER · CONSTRUIRE</div>
+        <h1 data-aos="fade-down" data-aos-duration="900">GEO<span>SKIL</span></h1>
+        <p class="hero-lead" data-aos="fade-up" data-aos-delay="100">La géomatique prend tout son sens quand elle agit sur le terrain.</p>
+        <p class="hero-description" data-aos="fade-up" data-aos-delay="180">Du relevé de terrain à la carte d’aide à la décision, développez un savoir-faire concret en cartographie, SIG, collecte de données, drone et télédétection.</p>
+        <div class="hero-actions" data-aos="fade-up" data-aos-delay="250">
+            <a href="#programme" class="hero-button">Explorer le parcours <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+            <a href="https://forms.gle/6qdyZPavSLq2ienc6" class="hero-button hero-button--secondary" target="_blank" rel="noopener noreferrer">S’inscrire maintenant <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+    </div>
+    <div class="hero-visual" data-aos="fade-left" data-aos-delay="120">
+        <img src="Images/IMG-20260908-WA0048.jpg" alt="Un apprenant du CENTEC GEO travaille sur un projet géomatique avec son formateur." fetchpriority="high">
+        <img class="hero-visual-mark" src="logo/geoskil.svg" alt="GEOSKIL — Programme professionnel en géomatique appliquée">
+        <div class="hero-visual-caption">
+            <span>Des compétences qui se pratiquent</span>
+            <strong>Du terrain à la carte.<br>De la donnée à la décision.</strong>
+        </div>
+    </div>
 </section>
 
 <div class="info-bar" data-aos="zoom-in" data-aos-delay="600">
     <div class="info-bar-item">
         <i class="fa-solid fa-calendar-days"></i>
-        <h4>Période</h4>
-        <p>Du 06 Juin au 25 Juillet 2026</p>
+        <h4>Prochaine session</h4>
+        <p>Contactez-nous pour les prochaines dates</p>
     </div>
     <div class="info-bar-item">
         <i class="fa-solid fa-hourglass-half"></i>
@@ -267,73 +534,87 @@
 
 <!-- SECTION MODULES -->
 <section id="programme" data-aos="fade-up">
-    <div class="section-title">
-        <h2>Modules de Formation</h2>
+    <div class="section-heading">
+        <span class="section-eyebrow">Un parcours concret et pluridisciplinaire</span>
+        <h2 class="section-title">Les compétences que vous allez mobiliser</h2>
+        <p class="section-description">Six domaines complémentaires pour transformer des observations et des données en livrables utiles.</p>
     </div>
     <div class="modules">
-        <div class="module-card">
+        <article class="module-card">
+            <span class="module-number">01</span>
             <i class="fa-solid fa-map-location-dot"></i>
             <h3>Cartographie</h3>
-            <p>Conception de cartes professionnelles et thématiques avancées.</p>
-        </div>
-        <div class="module-card">
+            <p>Concevoir des cartes lisibles et professionnelles pour raconter le territoire et éclairer les décisions.</p>
+        </article>
+        <article class="module-card">
+            <span class="module-number">02</span>
             <i class="fa-solid fa-chart-pie"></i>
-            <h3>Analyse Géospatiale</h3>
-            <p>Traitement et modélisation de données spatiales complexes.</p>
-        </div>
-        <div class="module-card">
+            <h3>Analyse géospatiale</h3>
+            <p>Explorer les relations spatiales, croiser les couches et faire parler les données géographiques.</p>
+        </article>
+        <article class="module-card">
+            <span class="module-number">03</span>
             <i class="fa-solid fa-helicopter"></i>
-            <h3>Pilotage de Drone</h3>
-            <p>Techniques de vol professionnelles et acquisition d'images de terrain.</p>
-        </div>
-        <div class="module-card">
+            <h3>Drone & photogrammétrie</h3>
+            <p>Préparer des missions, acquérir des images aériennes et comprendre les produits cartographiques générés.</p>
+        </article>
+        <article class="module-card">
+            <span class="module-number">04</span>
             <i class="fa-solid fa-database"></i>
-            <h3>Collecte de Données</h3>
-            <p>Méthodologies de collecte numérique et d'enquêtes sur le terrain.</p>
-        </div>
-        <div class="module-card">
+            <h3>Collecte de données</h3>
+            <p>Structurer des enquêtes et collecter des données fiables, géolocalisées et prêtes à être analysées.</p>
+        </article>
+        <article class="module-card">
+            <span class="module-number">05</span>
             <i class="fa-solid fa-satellite"></i>
             <h3>Télédétection</h3>
-            <p>Interprétation d'images satellites et traitement multi-spectral.</p>
-        </div>
-        <div class="module-card">
+            <p>Interpréter les images satellites et repérer les dynamiques et changements à la surface du territoire.</p>
+        </article>
+        <article class="module-card">
+            <span class="module-number">06</span>
             <i class="fa-solid fa-file-lines"></i>
-            <h3>Reporting de Projet</h3>
-            <p>Rédaction efficace de rapports techniques et livrables cartographiques.</p>
-        </div>
+            <h3>Pilotage & reporting</h3>
+            <p>Organiser un projet géomatique et communiquer clairement ses méthodes, résultats et recommandations.</p>
+        </article>
     </div>
 </section>
 
 <!-- SECTION SECTEURS & AVANTAGES -->
 <section id="secteurs" data-aos="fade-up">
+    <div class="section-heading">
+        <span class="section-eyebrow">Des usages professionnels variés</span>
+        <h2 class="section-title">Des compétences utiles sur le terrain</h2>
+        <p class="section-description">Mobilisez la géomatique pour répondre aux enjeux des territoires, des organisations et des projets.</p>
+    </div>
     <div class="why-grid">
         <div class="why-box">
             <div>
                 <i class="fa-solid fa-city"></i>
                 <h3>Secteurs d'Application</h3>
             </div>
-            <div class="list-item"><i class="fa-solid fa-chevron-right"></i> BTP & Aménagement du territoire</div>
-            <div class="list-item"><i class="fa-solid fa-chevron-right"></i> Environnement & Agriculture de précision</div>
-            <div class="list-item"><i class="fa-solid fa-chevron-right"></i> Collectivités territoriales & ONG</div>
-            <div class="list-item"><i class="fa-solid fa-chevron-right"></i> Énergie & Gestion des réseaux</div>
+            <div class="list-item"><i class="fa-solid fa-chevron-right"></i> BTP, urbanisme & aménagement du territoire</div>
+            <div class="list-item"><i class="fa-solid fa-chevron-right"></i> Environnement & agriculture</div>
+            <div class="list-item"><i class="fa-solid fa-chevron-right"></i> Collectivités, ONG & développement</div>
+            <div class="list-item"><i class="fa-solid fa-chevron-right"></i> Réseaux & gestion des infrastructures</div>
         </div>
         <div class="why-box">
             <div>
                 <i class="fa-solid fa-star"></i>
                 <h3>Vos Avantages</h3>
             </div>
-            <div class="list-item"><i class="fa-solid fa-circle-check"></i> Projets pratiques multi-sectoriels</div>
-            <div class="list-item"><i class="fa-solid fa-circle-check"></i> Encadrement par des experts certifiés</div>
-            <div class="list-item"><i class="fa-solid fa-circle-check"></i> Formation 100% orientée terrain</div>
-            <div class="list-item"><i class="fa-solid fa-circle-check"></i> Projet final d'application réelle</div>
-            <div class="list-item"><i class="fa-solid fa-circle-check"></i> Guide pratique complet délivré</div>
+            <div class="list-item"><i class="fa-solid fa-circle-check"></i> Des exercices inspirés de problématiques concrètes</div>
+            <div class="list-item"><i class="fa-solid fa-circle-check"></i> Des outils géospatiaux utilisés en milieu professionnel</div>
+            <div class="list-item"><i class="fa-solid fa-circle-check"></i> Une approche qui relie collecte, analyse et cartographie</div>
+            <div class="list-item"><i class="fa-solid fa-circle-check"></i> Des livrables pour valoriser les compétences acquises</div>
         </div>
     </div>
 </section>
 
 <!-- SECTION LOGICIELS -->
 <section id="logiciels" class="software-section" data-aos="fade-up">
-    <h3>Logiciels & Outils Maîtrisés</h3>
+    <span class="section-eyebrow">Une boîte à outils géospatiale</span>
+    <h3>Des outils pour passer à l’action</h3>
+    <p class="section-description">Les outils mobilisés peuvent varier selon les projets et les exercices pratiques.</p>
     <div class="software-grid">
         <div class="software-item">
             <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/QGIS_logo_new.svg" alt="QGIS">
@@ -360,10 +641,11 @@
 
 <!-- SECTION INSCRIPTION -->
 <section id="inscription" class="cta-final" data-aos="zoom-in">
-    <h2>Prêt à booster votre carrière ?</h2>
-    <p style="margin-bottom: 30px; font-size: 1.2rem; color: #a0aec0;">Rejoignez la nouvelle élite de la géomatique en Côte d'Ivoire.</p>
+    <span class="section-eyebrow">Votre prochain projet commence ici</span>
+    <h2>Envie de donner une nouvelle dimension à vos compétences ?</h2>
+    <p style="margin-bottom: 30px; font-size: 1.05rem; color: #a0aec0;">Échangez avec l’équipe CENTEC GEO pour découvrir le parcours GEOSKIL et connaître les prochaines dates.</p>
     
-    <a href="mailto:centrecartographie@gmail.com?subject=Inscription%20GEOSKILL" class="btn-huge">S'inscrire Maintenant</a>
+    <a href="https://forms.gle/6qdyZPavSLq2ienc6" class="btn-huge" target="_blank" rel="noopener noreferrer">S’inscrire maintenant <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
 
     <div class="contact-footer">
         <a href="mailto:centrecartographie@gmail.com" class="contact-link">
@@ -377,22 +659,19 @@
 
 <footer>
     <p>&copy; 2026 CENTEC-GEO - CENTRE NATIONAL D'ÉTUDE EN TERRITOIRE ET CARTOGRAPHIE CI. Tous droits réservés.</p>
-    <nav class="desktop-nav" aria-label="Menu principal">
+    <nav class="desktop-nav" aria-label="Navigation de bas de page">
         <a href="#accueil">Accueil</a>
         <a href="#programme">Programme</a>
         <a href="#secteurs">Secteurs</a>
         <a href="#logiciels">Logiciels</a>
         <a href="#inscription">Inscription</a>
-    </nav></p>
+    </nav>
 </footer>
 
 <!-- SCRIPTS JAVASCRIPT -->
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script>
-    AOS.init({
-        duration: 1000,
-        once: true
-    });
+    if (window.AOS) AOS.init({ duration: 700, once: true });
 
     function toggleMenu() {
         const menu = document.getElementById('navOverlay');
