@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0f1a">
+    <meta name="description" content="Découvrez qui est le CENTEC GEO, créé en 2024 pour développer les compétences et solutions en géomatique, SIG et cartographie en Côte d’Ivoire.">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2">
+    <link rel="icon" type="image/png" sizes="512x512" href="./favicon.png?v=2">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Qui sommes-nous ? | CENTEC GEO</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --blue: #1677ff;
+            --cyan: #39d6e8;
+            --ink: #0a0f1a;
+            --panel: #111b2d;
+            --text: #e5edf7;
+            --muted: #aebbd0;
+            --line: rgba(148, 163, 184, 0.17);
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+        body {
+            margin: 0;
+            background:
+                radial-gradient(circle at 8% 8%, rgba(22, 119, 255, 0.11), transparent 28rem),
+                radial-gradient(circle at 90% 45%, rgba(57, 214, 232, 0.055), transparent 28rem),
+                var(--ink);
+            color: var(--text);
+            font-family: "Segoe UI", Inter, Roboto, sans-serif;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { color: inherit; }
+        a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
+        .skip-link {
+            position: fixed;
+            z-index: 20;
+            top: 12px;
+            left: 12px;
+            padding: 10px 14px;
+            transform: translateY(-160%);
+            border-radius: 8px;
+            background: white;
+            color: #0f172a;
+            font-weight: 800;
+        }
+        .skip-link:focus { transform: translateY(0); }
+        .site-header {
+            position: sticky;
+            z-index: 10;
+            top: 0;
+            display: flex;
+            min-height: 78px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 9px max(5%, calc((100% - 1180px) / 2));
+            border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+            backdrop-filter: blur(16px);
+        }
+        .brand {
+            display: flex;
+            min-width: 0;
+            align-items: center;
+            gap: 12px;
+            color: #0f172a;
+            text-decoration: none;
+        }
+        .brand img { width: 52px; height: 52px; object-fit: contain; }
+        .brand strong {
+            display: block;
+            color: #000000;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 1.4px;
+            line-height: 1.1;
+        }
+        .brand span { display: block; max-width: 260px; margin-top: 3px; color: #0b5ed7; font-size: 0.7rem; font-weight: 600; line-height: 1.35; opacity: 0.9; }
+        .header-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: #0b5ed7;
+            font-size: 0.86rem;
+            font-weight: 800;
+            text-decoration: none;
+        }
+        .header-link:hover { color: #073f91; }
+        .page-nav {
+            display: flex;
+            align-items: center;
+            gap: clamp(14px, 2vw, 28px);
+        }
+        .page-nav a {
+            color: #334155;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        .page-nav a:hover { color: #0b5ed7; }
+        main { overflow: hidden; }
+        .page-hero {
+            position: relative;
+            display: flex;
+            min-height: 470px;
+            align-items: center;
+            padding: 90px max(6%, calc((100% - 1180px) / 2));
+            isolation: isolate;
+            background:
+                linear-gradient(90deg, rgba(5, 10, 20, 0.94), rgba(5, 10, 20, 0.72) 58%, rgba(5, 10, 20, 0.5)),
+                url("Images/en action.jpg") center 48% / cover no-repeat;
+        }
+        .page-hero::after {
+            position: absolute;
+            z-index: -1;
+            right: -9%;
+            bottom: -40%;
+            width: 55%;
+            height: 75%;
+            border-radius: 50%;
+            background: rgba(0, 198, 255, 0.16);
+            content: "";
+            filter: blur(85px);
+        }
+        .hero-copy { max-width: 800px; }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 20px;
+            padding: 8px 13px;
+            border: 1px solid rgba(57, 214, 232, 0.34);
+            border-radius: 999px;
+            background: rgba(7, 11, 20, 0.44);
+            color: #c3f6ff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+        .eyebrow i { color: var(--cyan); }
+        h1, h2, h3, p { margin-top: 0; }
+        h1 {
+            max-width: 760px;
+            margin-bottom: 18px;
+            color: white;
+            font-size: clamp(2.8rem, 7vw, 5.2rem);
+            letter-spacing: -0.055em;
+            line-height: 1.02;
+        }
+        .hero-copy > p {
+            max-width: 680px;
+            margin-bottom: 28px;
+            color: #d3deeb;
+            font-size: clamp(1.05rem, 2vw, 1.22rem);
+        }
+        .button-link {
+            display: inline-flex;
+            min-height: 50px;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 0 21px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--blue), var(--cyan));
+            color: white;
+            font-size: 0.84rem;
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: 0 10px 28px rgba(22, 119, 255, 0.22);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .button-link:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(22, 119, 255, 0.32); }
+        .button-link--quiet {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.07);
+            box-shadow: none;
+        }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+        .content-section {
+            width: min(1180px, 100%);
+            margin: 0 auto;
+            padding: 88px 28px;
+        }
+        .section-heading { max-width: 740px; margin: 0 auto 42px; text-align: center; }
+        .section-heading .eyebrow { margin-bottom: 13px; }
+        .section-heading h2 {
+            margin-bottom: 12px;
+            color: white;
+            font-size: clamp(2rem, 4vw, 3rem);
+            letter-spacing: -0.025em;
+            line-height: 1.12;
+        }
+        .section-heading p { margin-bottom: 0; color: var(--muted); }
+        .mission-panel {
+            display: grid;
+            grid-template-columns: 0.72fr 1.28fr;
+            gap: 36px;
+            align-items: center;
+            padding: clamp(28px, 5vw, 55px);
+            border: 1px solid var(--line);
+            border-radius: 26px;
+            background: linear-gradient(140deg, rgba(20, 32, 52, 0.96), rgba(10, 16, 29, 0.98));
+        }
+        .mission-mark {
+            display: grid;
+            min-height: 220px;
+            place-items: center;
+            padding: 18px;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            border-radius: 20px;
+            background: #fff;
+        }
+        .mission-mark img { width: min(72%, 190px); max-height: 190px; object-fit: contain; }
+        .history-year {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+            padding: 7px 12px;
+            border: 1px solid rgba(57, 214, 232, 0.3);
+            border-radius: 999px;
+            background: rgba(57, 214, 232, 0.08);
+            color: #a9eff8;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+        .history-year strong { color: white; font-size: 0.9rem; }
+        .mission-copy h2 { margin-bottom: 14px; color: white; font-size: clamp(1.65rem, 3vw, 2.2rem); line-height: 1.2; }
+        .mission-copy p { margin-bottom: 14px; color: #bdcadd; }
+        .mission-copy p:last-child { margin-bottom: 0; }
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+        }
+        .expertise-card {
+            min-height: 205px;
+            padding: 24px;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            background: linear-gradient(150deg, rgba(22, 32, 53, 0.88), rgba(9, 15, 27, 0.96));
+        }
+        .expertise-card i { margin-bottom: 22px; color: var(--cyan); font-size: 1.5rem; }
+        .expertise-card h3 { margin-bottom: 8px; color: white; font-size: 1rem; }
+        .expertise-card p { margin-bottom: 0; color: var(--muted); font-size: 0.87rem; line-height: 1.65; }
+        .projects-section {
+            padding: 88px max(28px, calc((100% - 1180px) / 2));
+            border-top: 1px solid rgba(148, 163, 184, 0.09);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.09);
+            background: rgba(255, 255, 255, 0.018);
+        }
+        .projects-inner { width: min(1180px, 100%); margin: 0 auto; }
+        .project-card {
+            display: grid;
+            grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            background: linear-gradient(145deg, rgba(20, 32, 52, 0.96), rgba(8, 14, 25, 0.98));
+            box-shadow: 0 22px 60px rgba(0, 0, 0, 0.2);
+        }
+        .project-card + .project-card { margin-top: 26px; }
+        .project-visual {
+            position: relative;
+            min-height: 500px;
+            margin: 0;
+            overflow: hidden;
+            background: #101a2b;
+        }
+        .project-visual img {
+            position: absolute;
+            inset: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.5s ease;
+        }
+        .project-card:hover .project-visual img { transform: scale(1.025); }
+        .project-visual::after {
+            position: absolute;
+            inset: 55% 0 0;
+            background: linear-gradient(transparent, rgba(5, 10, 20, 0.78));
+            content: "";
+            pointer-events: none;
+        }
+        .project-visual figcaption {
+            position: absolute;
+            z-index: 1;
+            right: 20px;
+            bottom: 18px;
+            left: 20px;
+            color: #f8fafc;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+        .project-gallery {
+            display: grid;
+            min-height: 500px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-rows: minmax(0, 1.3fr) minmax(0, 0.85fr);
+            gap: 6px;
+            position: relative;
+            margin: 0;
+            overflow: hidden;
+            background: #101a2b;
+        }
+        .project-gallery img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-width: 0;
+            min-height: 0;
+            object-fit: cover;
+            object-position: center;
+        }
+        .project-gallery img:first-child { grid-column: 1 / -1; }
+        .project-gallery::after {
+            position: absolute;
+            inset: 62% 0 0;
+            background: linear-gradient(transparent, rgba(5, 10, 20, 0.8));
+            content: "";
+            pointer-events: none;
+        }
+        .project-gallery figcaption {
+            position: absolute;
+            z-index: 1;
+            right: 18px;
+            bottom: 15px;
+            left: 18px;
+            color: #f8fafc;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+        .project-card--gallery { grid-template-columns: 1fr; }
+        .project-card--gallery .project-gallery {
+            height: clamp(320px, 34vw, 420px);
+            min-height: 0;
+            grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 0.75fr));
+            grid-template-rows: minmax(0, 1fr);
+        }
+        .project-card--gallery .project-gallery img:first-child { grid-column: auto; }
+        .project-card--gallery .project-content { padding: clamp(28px, 4vw, 46px); }
+        .project-card--gallery .project-content h3 { max-width: 1000px; }
+        .project-card--gallery .project-contribution ul {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .project-card--gallery .project-gallery--two {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .project-content { padding: clamp(26px, 4vw, 46px); }
+        .project-labels {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 18px;
+        }
+        .project-label {
+            display: inline-flex;
+            min-height: 30px;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 11px;
+            border: 1px solid rgba(57, 214, 232, 0.24);
+            border-radius: 999px;
+            background: rgba(57, 214, 232, 0.08);
+            color: #b7f2fa;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .project-label--year {
+            border-color: rgba(148, 163, 184, 0.18);
+            background: rgba(255, 255, 255, 0.045);
+            color: #d3deeb;
+        }
+        .project-content h3 {
+            margin-bottom: 18px;
+            color: white;
+            font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+            line-height: 1.25;
+        }
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin: 0 0 24px;
+            padding: 0;
+            list-style: none;
+        }
+        .project-tags li {
+            padding: 5px 9px;
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            border-radius: 999px;
+            color: #bdcadd;
+            font-size: 0.7rem;
+            line-height: 1.4;
+        }
+        .project-domain {
+            margin: -12px 0 22px;
+            color: #b9c7da;
+            font-size: 0.8rem;
+            line-height: 1.6;
+        }
+        .project-domain strong { color: #f8fafc; }
+        .project-overview h4,
+        .project-contribution h4 {
+            margin: 0 0 8px;
+            color: #f8fafc;
+            font-size: 0.92rem;
+        }
+        .project-overview p {
+            margin-bottom: 22px;
+            color: #b9c7da;
+            font-size: 0.88rem;
+            line-height: 1.75;
+        }
+        .project-contribution ul {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 11px 16px;
+            margin: 12px 0 23px;
+            padding: 0;
+            list-style: none;
+        }
+        .project-contribution li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            color: #b9c7da;
+            font-size: 0.78rem;
+            line-height: 1.55;
+        }
+        .project-contribution li i {
+            flex: 0 0 auto;
+            margin-top: 4px;
+            color: var(--cyan);
+            font-size: 0.72rem;
+        }
+        .project-location {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding-top: 16px;
+            border-top: 1px solid var(--line);
+            color: #dce7f5;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .project-location i { color: var(--cyan); }
+        .contact-band {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+            padding: 32px;
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            background: linear-gradient(120deg, rgba(22, 119, 255, 0.12), rgba(57, 214, 232, 0.035));
+        }
+        .contact-band h2 { margin-bottom: 5px; color: white; font-size: 1.35rem; }
+        .contact-band p { margin-bottom: 0; color: var(--muted); }
+        footer {
+            padding: 25px max(5%, calc((100% - 1180px) / 2));
+            border-top: 1px solid var(--line);
+            color: #91a0b6;
+            font-size: 0.82rem;
+        }
+        .footer-content { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+        .footer-content a { color: #c8d8ec; text-decoration: none; }
+        @media (max-width: 850px) {
+            .page-nav { display: none; }
+            .expertise-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .mission-panel { grid-template-columns: 1fr; }
+            .mission-mark { min-height: 175px; }
+            .mission-mark img { max-height: 150px; }
+            .project-card { grid-template-columns: 1fr; }
+            .project-visual { min-height: 360px; }
+            .project-gallery { min-height: 360px; }
+        }
+        @media (max-width: 600px) {
+            .site-header { min-height: 68px; padding-inline: 5%; }
+            .brand img { width: 42px; height: 42px; }
+            .brand strong { font-size: 1.1rem; }
+            .brand span { max-width: 180px; font-size: 0.58rem; }
+            .header-link { font-size: 0.76rem; }
+            .page-hero { min-height: 430px; padding: 70px 6%; }
+            .content-section { padding: 62px 5%; }
+            .projects-section { padding: 62px 5%; }
+            .expertise-grid { grid-template-columns: 1fr; gap: 12px; }
+            .expertise-card { min-height: auto; }
+            .expertise-card i { margin-bottom: 14px; }
+            .project-visual { min-height: 270px; }
+            .project-gallery { min-height: 270px; }
+            .project-card--gallery .project-gallery {
+                height: 300px;
+                grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+                grid-template-rows: repeat(2, minmax(0, 1fr));
+            }
+            .project-card--gallery .project-gallery--two {
+                height: 420px;
+                grid-template-columns: minmax(0, 1fr);
+                grid-template-rows: repeat(2, minmax(0, 1fr));
+            }
+            .project-card--gallery .project-gallery img:first-child {
+                grid-column: 1;
+                grid-row: 1 / -1;
+            }
+            .project-card--gallery .project-gallery--two img:first-child {
+                grid-column: auto;
+                grid-row: auto;
+            }
+            .project-card--gallery .project-contribution ul { grid-template-columns: 1fr; }
+            .project-content { padding: 25px 20px; }
+            .project-contribution ul { grid-template-columns: 1fr; gap: 9px; }
+            .contact-band { align-items: flex-start; flex-direction: column; padding: 25px 21px; }
+            .contact-band .button-link { width: 100%; }
+            .footer-content { align-items: flex-start; flex-direction: column; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+        }
+    </style>
+    <link rel="stylesheet" href="site-menu.css">
+    <script src="site-menu.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="CENTEC GEO, accueil">
+            <img src="CENTEC GEO LOGO.png" alt="">
+            <span><strong>CENTEC GEO</strong>Centre National d’Étude en Territoire et Cartographie CI</span>
+        </a>
+        <nav class="page-nav site-primary-nav" aria-label="Navigation dans la page">
+            <a href="index.html">Accueil</a>
+            <a href="#presentation">Qui sommes-nous ?</a>
+            <a href="#activites">Nos activités</a>
+            <a href="#projets">Nos projets</a>
+        </nav>
+        <button class="menu-btn site-menu-toggle" type="button" aria-label="Ouvrir le menu" aria-controls="navOverlay" aria-expanded="false">
+            <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+    </header>
+    <nav class="nav-overlay site-nav-overlay" id="navOverlay" aria-label="Menu principal">
+        <button class="close-menu" type="button" aria-label="Fermer le menu">
+            <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+        <span class="nav-section-label">Menu principal</span>
+        <a href="index.html">Accueil</a>
+        <a href="#presentation">Qui sommes-nous ?</a>
+        <a href="#activites">Nos activités</a>
+        <a href="#projets">Nos projets</a>
+        <a href="index.html#formations">Formations</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#actualites">Actualités</a>
+        <a href="index.html#contact">Contact</a>
+    </nav>
+
+    <main id="main-content">
+        <section class="page-hero" aria-labelledby="pageTitle">
+            <div class="hero-copy">
+                <span class="eyebrow"><i class="fas fa-location-dot" aria-hidden="true"></i> Notre histoire · Côte d’Ivoire</span>
+                <h1 id="pageTitle">Qui sommes-nous&nbsp;?</h1>
+                <p>Créé en 2024, le CENTEC GEO développe les compétences et les solutions en géomatique, SIG et cartographie pour accompagner les organisations et les territoires.</p>
+                <div class="hero-actions">
+                    <a class="button-link" href="#presentation">Notre histoire <i class="fas fa-arrow-down" aria-hidden="true"></i></a>
+                    <a class="button-link button-link--quiet" href="#activites">Ce que nous faisons</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="presentation" aria-labelledby="missionTitle">
+            <div class="section-heading">
+                <span class="eyebrow"><i class="fas fa-compass" aria-hidden="true"></i> Notre identité</span>
+                <h2 id="missionTitle">Un centre créé pour répondre aux enjeux géospatiaux</h2>
+                <p>Le CENTEC GEO est né du besoin croissant de compétences et de solutions adaptées aux réalités des territoires.</p>
+            </div>
+            <div class="mission-panel">
+                <div class="mission-mark">
+                    <img src="CENTEC GEO LOGO.png" alt="Logo du CENTEC GEO" loading="lazy">
+                </div>
+                <div class="mission-copy">
+                    <span class="history-year"><i class="fas fa-calendar-check" aria-hidden="true"></i> Année de création <strong>2024</strong></span>
+                    <h2>Développer les compétences, valoriser les données</h2>
+                    <p>Le CENTEC GEO est né de la volonté de répondre aux besoins croissants en compétences dans les domaines de la géomatique, des systèmes d’information géographique (SIG), de la cartographie et des technologies géospatiales.</p>
+                    <p>Sa création en 2024 s’inscrit dans un contexte marqué par l’évolution des technologies numériques et par l’importance grandissante de la donnée géographique dans la prise de décision et l’aménagement du territoire.</p>
+                    <p>Sa vocation est de contribuer au développement des compétences techniques et professionnelles, à travers la formation, la production cartographique, le traitement et l’analyse des données spatiales, ainsi que la conception de solutions géospatiales innovantes adaptées aux besoins des organisations.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="activites" aria-labelledby="expertiseTitle">
+            <div class="section-heading">
+                <span class="eyebrow"><i class="fas fa-layer-group" aria-hidden="true"></i> Ce que nous faisons</span>
+                <h2 id="expertiseTitle">Nos activités, en pratique</h2>
+                <p>Le centre agit de la montée en compétences à la mise en œuvre de solutions géospatiales pour les organisations.</p>
+            </div>
+            <div class="expertise-grid">
+                <article class="expertise-card">
+                    <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+                    <h3>Formation professionnelle</h3>
+                    <p>Développement des compétences techniques en géomatique, SIG, cartographie et technologies géospatiales.</p>
+                </article>
+                <article class="expertise-card">
+                    <i class="fas fa-map" aria-hidden="true"></i>
+                    <h3>Production cartographique</h3>
+                    <p>Réalisation de cartes et valorisation de l’information géographique pour les besoins des acteurs.</p>
+                </article>
+                <article class="expertise-card">
+                    <i class="fas fa-chart-area" aria-hidden="true"></i>
+                    <h3>Données spatiales</h3>
+                    <p>Traitement, structuration et analyse des données géographiques pour soutenir la prise de décision.</p>
+                </article>
+                <article class="expertise-card">
+                    <i class="fas fa-lightbulb" aria-hidden="true"></i>
+                    <h3>Solutions géospatiales</h3>
+                    <p>Conception de solutions innovantes, adaptées aux besoins des organisations et aux enjeux territoriaux.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="projects-section" id="projets" aria-labelledby="projectsTitle">
+            <div class="projects-inner">
+                <div class="section-heading">
+                    <span class="eyebrow"><i class="fas fa-folder-open" aria-hidden="true"></i> Sur le terrain</span>
+                    <h2 id="projectsTitle">Nos projets réalisés</h2>
+                    <p>Découvrez comment l’expertise géospatiale du CENTEC GEO contribue à documenter et à valoriser les territoires.</p>
+                </div>
+                <article class="project-card" aria-labelledby="projectOneTitle">
+                    <figure class="project-visual">
+                        <img src="Images/Projet 1.jpg" alt="Un membre de l’équipe CENTEC GEO devant la Mosquée Imamso de Bouna" width="1280" height="960" loading="lazy" decoding="async">
+                        <figcaption>Mosquée Imamso · Bouna, Côte d’Ivoire</figcaption>
+                    </figure>
+                    <div class="project-content">
+                        <div class="project-labels">
+                            <span class="project-label"><i class="fas fa-globe-africa" aria-hidden="true"></i> Projet 1</span>
+                            <span class="project-label project-label--year"><i class="fas fa-calendar" aria-hidden="true"></i> Réalisation 2026</span>
+                        </div>
+                        <h3 id="projectOneTitle">Les effets du changement climatique sur l’architecture de terre : cas de la Mosquée Imamso de Bouna</h3>
+                        <ul class="project-tags" aria-label="Thématiques du projet">
+                            <li>Géomatique</li>
+                            <li>Patrimoine culturel</li>
+                            <li>Changement climatique</li>
+                            <li>Études territoriales</li>
+                        </ul>
+                        <div class="project-overview">
+                            <h4>Présentation du projet</h4>
+                            <p>Dans le cadre de l’étude des effets du changement climatique sur l’architecture de terre, menée sur le site de la Mosquée Imamso de Bouna, le CENTEC GEO a apporté son expertise géospatiale pour documenter, représenter et analyser le patrimoine étudié et son environnement.</p>
+                            <p>Les observations de terrain ont été transformées en données spatiales exploitables afin de mieux comprendre l’état du site, son environnement et les facteurs susceptibles d’influencer sa vulnérabilité face aux changements climatiques.</p>
+                        </div>
+                        <div class="project-contribution">
+                            <h4>Contribution du CENTEC GEO</h4>
+                            <ul>
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>Documenter précisément le patrimoine architectural.</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>Représenter le site et son environnement.</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>Identifier et spatialiser les zones de vulnérabilité.</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>Constituer une base de données géographiques pour le suivi.</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>Appuyer l’analyse scientifique et la prise de décision.</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>Contribuer à la conservation et à la valorisation du patrimoine culturel.</span></li>
+                            </ul>
+                        </div>
+                        <div class="project-location">
+                            <i class="fas fa-location-dot" aria-hidden="true"></i>
+                            <span>Bouna, Côte d’Ivoire · 2026</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="project-card project-card--gallery" aria-labelledby="projectTwoTitle">
+                    <figure class="project-gallery">
+                        <img src="Images/3 Projet 2.jpg" alt="Illustration du Métro d’Abidjan et de son environnement urbain" width="1500" height="1000" loading="lazy" decoding="async">
+                        <img src="Images/1 Pojet 2.jpg" alt="Opérateur préparant une prise de vue aérienne par drone" width="576" height="1280" loading="lazy" decoding="async">
+                        <img src="Images/2 Projet 2.jpg" alt="Mise en place d’un drone avant une mission de terrain" width="576" height="1280" loading="lazy" decoding="async">
+                        <figcaption>Acquisition aérienne par drone · Abidjan</figcaption>
+                    </figure>
+                    <div class="project-content">
+                        <div class="project-labels">
+                            <span class="project-label"><i class="fas fa-camera" aria-hidden="true"></i> Projet 2</span>
+                            <span class="project-label project-label--year"><i class="fas fa-calendar" aria-hidden="true"></i> Projet · 2026</span>
+                        </div>
+                        <h3 id="projectTwoTitle">Étude socioéconomique et environnementale des passerelles piétonnes transparentes du Métro d’Abidjan</h3>
+                        <ul class="project-tags" aria-label="Thématiques du projet">
+                            <li>Drone</li>
+                            <li>Acquisition aérienne</li>
+                            <li>Infrastructures urbaines</li>
+                            <li>Géomatique</li>
+                        </ul>
+                        <p class="project-domain"><strong>Domaine d’intervention :</strong> drone, acquisition aérienne et documentation géospatiale des infrastructures.</p>
+                        <div class="project-overview">
+                            <h4>Présentation du projet</h4>
+                            <p>Dans le cadre de l’étude socioéconomique et environnementale des passerelles piétonnes transparentes du Métro d’Abidjan, le CENTEC GEO a apporté son expertise technique dans la préparation, l’organisation et la réalisation des prises de vue aériennes par drone.</p>
+                            <p>L’intervention visait à constituer une documentation visuelle aérienne précise des passerelles et de leur environnement immédiat, afin de contribuer à leur documentation géospatiale dans le cadre de l’étude.</p>
+                        </div>
+                        <div class="project-contribution">
+                            <h4>Missions réalisées</h4>
+                            <ul>
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>Préparer et organiser les opérations de prise de vue aérienne.</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>Planifier les missions drone selon les zones à documenter.</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>Acquérir des images aériennes des passerelles et de leurs abords.</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>Réaliser des prises de vue pour documenter les infrastructures.</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>Repérer et couvrir les différents ouvrages et leurs abords.</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>Contrôler la qualité des images acquises sur le terrain.</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>Organiser et préparer les données aériennes pour leur exploitation.</span></li>
+                            </ul>
+                        </div>
+                        <div class="project-overview">
+                            <h4>Contribution du CENTEC GEO</h4>
+                            <p>Cette intervention a contribué à la documentation géospatiale des infrastructures étudiées, en mettant à disposition des données aériennes organisées et exploitables pour les besoins de l’étude.</p>
+                        </div>
+                        <div class="project-location">
+                            <i class="fas fa-location-dot" aria-hidden="true"></i>
+                            <span>Abidjan, Côte d’Ivoire · 2026</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="project-card project-card--gallery" aria-labelledby="projectThreeTitle">
+                    <figure class="project-gallery project-gallery--two">
+                        <img src="Images/Projet 3 A.jpg" alt="Vue aérienne de la végétation et des zones d’orpaillage dans la région du Moronou" width="980" height="980" loading="lazy" decoding="async">
+                        <img src="Images/Projet 3 B.jpg" alt="Carte de l’indice de végétation normalisé utilisée pour analyser la dynamique végétale" width="680" height="483" loading="lazy" decoding="async">
+                        <figcaption>Orpaillage et analyse de la végétation · Région du Moronou</figcaption>
+                    </figure>
+                    <div class="project-content">
+                        <div class="project-labels">
+                            <span class="project-label"><i class="fas fa-camera" aria-hidden="true"></i> Projet 3</span>
+                            <span class="project-label project-label--year"><i class="fas fa-calendar" aria-hidden="true"></i> Projet · 2026</span>
+                        </div>
+                        <h3 id="projectThreeTitle">Effets de l’orpaillage sur la dynamique de la végétation dans la région du Moronou</h3>
+                        <ul class="project-tags" aria-label="Thématiques du projet">
+                            <li>Drone</li>
+                            <li>Télédétection</li>
+                            <li>Environnement</li>
+                            <li>Analyse spatiale</li>
+                        </ul>
+                        <div class="project-overview">
+                            <h4>Présentation du projet</h4>
+                            <p>Cette étude porte sur les effets des activités d’orpaillage sur la dynamique de la végétation dans la région du Moronou, en Côte d’Ivoire.</p>
+                            <p>Dans le cadre de ce projet, le CENTEC GEO a mobilisé son expertise géospatiale, notamment à travers l’utilisation de drones pour réaliser des prises de vues aériennes des espaces étudiés.</p>
+                            <p>Ces acquisitions aériennes contribuent à documenter l’état des espaces concernés et à disposer de données visuelles permettant d’observer les transformations du paysage et les pressions exercées sur la végétation.</p>
+                        </div>
+                        <div class="project-contribution">
+                            <h4>Intervention de CENTEC GEO</h4>
+                            <ul>
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>Préparer et organiser les opérations de prise de vue aérienne.</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>Planifier les missions de drone.</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>Acquérir des images aériennes des zones étudiées.</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>Documenter visuellement les espaces affectés par l’orpaillage.</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>Contribuer à l’observation des transformations du couvert végétal.</span></li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i><span>Exploiter les données géospatiales dans le cadre de l’étude.</span></li>
+                            </ul>
+                        </div>
+                        <div class="project-overview">
+                            <h4>Apport de la géomatique</h4>
+                            <p>L’utilisation des technologies géospatiales permet de mieux documenter les transformations environnementales, de représenter les espaces étudiés et de contribuer à l’analyse des effets de l’orpaillage sur la végétation.</p>
+                        </div>
+                        <div class="project-location">
+                            <i class="fas fa-location-dot" aria-hidden="true"></i>
+                            <span>Région du Moronou, Côte d’Ivoire · 2026</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="content-section" id="contact" aria-label="Contact du CENTEC GEO">
+            <div class="contact-band">
+                <div>
+                    <h2>Vous avez un projet territorial ?</h2>
+                    <p>Échangeons sur vos besoins en géomatique, cartographie ou collecte de données.</p>
+                </div>
+                <a class="button-link" href="index.html#contact">Contacter le CENTEC GEO <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <span>© 2026 CENTEC GEO · Centre National d’Étude en Territoire et Cartographie CI</span>
+            <a href="index.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Retour à l’accueil</a>
+        </div>
+    </footer>
+</body>
+</html>
